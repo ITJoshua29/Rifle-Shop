@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IronSight Armory</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ---------- GLOBAL ---------- */
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+body {
+  margin: 0;
+  background: #121212;
+  color: #eee;
+}
+
+/* ---------- NAVBAR ---------- */
+nav {
+  background: #1b1b1b;
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+nav h1 {
+  color: #f0b90b;
+  letter-spacing: 2px;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+nav ul li {
+  cursor: pointer;
+}
+nav ul li:hover {
+  color: #f0b90b;
+}
+
+/* ---------- SEARCH BAR ---------- */
+.search-box {
+  text-align: center;
+  margin: 30px 0;
+}
+.search-box input {
+  width: 60%;
+  padding: 12px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  outline: none;
+}
+
+/* ---------- PRODUCTS ---------- */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  padding: 30px;
+}
+.card {
+  background: #1e1e1e;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.6);
+}
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+.card h3 {
+  margin: 15px 0 5px;
+}
+.card p {
+  font-size: 14px;
+  color: #bbb;
+}
+.price {
+  color: #f0b90b;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+/* ---------- CART BUTTON ---------- */
+.add-cart {
+  background: #f0b90b;
+  color: #000;
+  padding: 10px;
+  text-align: center;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.add-cart:hover {
+  background: #ffd84d;
+}
+
+/* ---------- CART (CSS ONLY) ---------- */
+#cart-toggle {
+  display: none;
+}
+.cart-label {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: #f0b90b;
+  color: #000;
+  padding: 15px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: -350px;
+  width: 300px;
+  height: 100%;
+  background: #1b1b1b;
+  padding: 20px;
+  transition: 0.3s;
+}
+#cart-toggle:checked ~ .cart-panel {
+  right: 0;
+}
+.cart-panel h2 {
+  color: #f0b90b;
+}
+.cart-panel p {
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  background: #1b1b1b;
+  text-align: center;
+  padding: 15px;
+  font-size: 14px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h1>IronSight Armory</h1>
+  <ul>
+    <li>Home</li>
+    <li>Shop</li>
+    <li>About</li>
+    <li>Contact</li>
+  </ul>
+</nav>
+
+<!-- SEARCH -->
+<div class="search-box">
+  <input type="text" placeholder="Search rifles, calibers, brands...">
+</div>
+
+<!-- PRODUCTS -->
+<section class="products">
+  <div class="card">
+    <img src="https://i.imgur.com/5M3XJgG.jpg" alt="Rifle">
+    <h3>M4 Tactical Rifle</h3>
+    <p>5.56 NATO | Lightweight | Military-grade</p>
+    <div class="price">$1,250</div>
+    <div class="add-cart">Add to Cart</div>
+  </div>
+
+  <div class="card">
+    <img src="https://i.imgur.com/jFQKZ7n.jpg" alt="Rifle">
+    <h3>AK-47 Classic</h3>
+    <p>7.62mm | Durable | Iconic design</p>
+    <div class="price">$1,050</div>
+    <div class="add-cart">Add to Cart</div>
+  </div>
+
+  <div class="card">
+    <img src="https://i.imgur.com/JxWbE8J.jpg" alt="Rifle">
+    <h3>Sniper XR-9</h3>
+    <p>.308 | Long-range | Precision rifle</p>
+    <div class="price">$2,800</div>
+    <div class="add-cart">Add to Cart</div>
+  </div>
+</section>
+
+<!-- CART -->
+<input type="checkbox" id="cart-toggle">
+<label for="cart-toggle" class="cart-label">🛒 Cart</label>
+
+<div class="cart-panel">
+  <h2>Your Cart</h2>
+  <p>• M4 Tactical Rifle</p>
+  <p>• AK-47 Classic</p>
+  <p><strong>Total:</strong> $2,300</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 IronSight Armory | UI Demo Only
+</footer>
+
+</body>
+</html>
