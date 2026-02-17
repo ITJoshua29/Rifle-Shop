@@ -1,0 +1,43 @@
+<div class="search-section">
+  <input
+    type="text"
+    placeholder="Search rifles..."
+    [(ngModel)]="searchText">
+</div>
+
+<div class="filter">
+  <label>Category:</label>
+  <select [(ngModel)]="selectedCategory">
+    <option>All</option>
+    <option>Rifle</option>
+    <option>Sniper</option>
+  </select>
+</div>
+
+<div class="products">
+
+  <div class="card" *ngFor="let item of filteredProducts">
+
+    <img [src]="item.image" alt="weapon image">
+
+    <h2>{{ item.name }}</h2>
+
+    <p class="price">${{ item.price }}</p>
+
+    <p *ngIf="item.available; else outStock" class="available">
+      Available
+    </p>
+
+    <ng-template #outStock>
+      <p class="out">Out of Stock</p>
+    </ng-template>
+
+    <button
+      (click)="addToCart(item)"
+      [disabled]="!item.available">
+      Add to Cart
+    </button>
+
+  </div>
+
+</div>

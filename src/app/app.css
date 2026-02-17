@@ -1,0 +1,52 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #000; /* FULL BLACK */
+  color: white;
+}
+
+/* NAVBAR */
+.navbar {
+  background: #111;
+  padding: 25px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #f4b400;
+}
+
+.links a {
+  margin-left: 30px;
+  cursor: pointer;
+  color: white;
+}
+
+.links a:hover {
+  color: #f4b400;
+}
+
+/* Floating Cart */
+.floating-cart {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #f4b400;
+  color: black;
+  padding: 14px 22px;
+  border-radius: 40px;
+  font-weight: bold;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 30px;
+  margin-top: 60px;
+  background: #111;
+  color: #999;
+}
